@@ -1,0 +1,54 @@
+@model BibliotecaWeb.Models.Libro
+
+@{
+    ViewData["Title"] = "Eliminar libro";
+}
+
+<h1>Eliminar libro</h1>
+
+<h3>¿Estás seguro de que deseas eliminar este registro?</h3>
+
+<h4>Libro</h4>
+<hr />
+<dl class="row">
+    <dt class="col-sm-3">
+        @Html.DisplayNameFor(model => model.Titulo)
+    </dt>
+    <dd class="col-sm-9">
+        @Html.DisplayFor(model => model.Titulo)
+    </dd>
+
+    <dt class="col-sm-3">
+        @Html.DisplayNameFor(model => model.ISBN)
+    </dt>
+    <dd class="col-sm-9">
+        @Html.DisplayFor(model => model.ISBN)
+    </dd>
+
+    <dt class="col-sm-3">
+        @Html.DisplayNameFor(model => model.FechaPublicacion)
+    </dt>
+    <dd class="col-sm-9">
+        @Html.DisplayFor(model => model.FechaPublicacion)
+    </dd>
+
+    <dt class="col-sm-3">
+        @Html.DisplayNameFor(model => model.Autor)
+    </dt>
+    <dd class="col-sm-9">
+        @Html.DisplayFor(model => model.Autor.Apellido)
+    </dd>
+
+    <dt class="col-sm-3">
+        @Html.DisplayNameFor(model => model.Categoria)
+    </dt>
+    <dd class="col-sm-9">
+        @Html.DisplayFor(model => model.Categoria.Nombre)
+    </dd>
+</dl>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="LibroID" />
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>

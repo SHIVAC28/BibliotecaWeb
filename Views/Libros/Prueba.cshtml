@@ -1,0 +1,17 @@
+﻿@{
+    ViewData["Title"] = "Prueba POST";
+}
+
+<h1>Prueba de envío POST</h1>
+
+<form asp-action="Prueba" method="post">
+    <div class="form-group">
+        <label for="mensaje">Mensaje:</label>
+        <input type="text" name="mensaje" id="mensaje" class="form-control" value="Hola desde el formulario" />
+    </div>
+    <button type="submit" class="btn btn-primary">Enviar</button>
+</form>
+
+@section Scripts {
+    <!-- Validación desactivada temporalmente -->
+}

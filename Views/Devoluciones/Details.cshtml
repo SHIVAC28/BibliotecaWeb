@@ -1,0 +1,37 @@
+@model BibliotecaWeb.Models.Devolucion
+
+@{
+    ViewData["Title"] = "Detalles de la devolución";
+}
+
+<h1>Detalles de la devolución</h1>
+
+<h4>Devolución</h4>
+<hr />
+<dl class="row">
+    <dt class="col-sm-3">
+        @Html.DisplayNameFor(model => model.FechaDevolucion)
+    </dt>
+    <dd class="col-sm-9">
+        @Html.DisplayFor(model => model.FechaDevolucion)
+    </dd>
+
+    <dt class="col-sm-3">
+        @Html.DisplayNameFor(model => model.Observaciones)
+    </dt>
+    <dd class="col-sm-9">
+        @Html.DisplayFor(model => model.Observaciones)
+    </dd>
+
+    <dt class="col-sm-3">
+        @Html.DisplayNameFor(model => model.Prestamo)
+    </dt>
+    <dd class="col-sm-9">
+        @Html.DisplayFor(model => model.Prestamo.PrestamoID)
+    </dd>
+</dl>
+
+<div class="mt-3">
+    <a asp-action="Edit" asp-route-id="@Model?.DevolucionID" class="btn btn-warning">Editar</a>
+    <a asp-action="Index" class="btn btn-secondary">Volver al listado</a>
+</div>

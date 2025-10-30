@@ -1,0 +1,46 @@
+@model BibliotecaWeb.Models.Ejemplar
+
+@{
+    ViewData["Title"] = "Registrar ejemplar";
+}
+
+<h1>Registrar nuevo ejemplar</h1>
+
+<h4>Ejemplar</h4>
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="LibroID" class="form-label">Libro</label>
+                <select asp-for="LibroID" class="form-select" asp-items="ViewBag.LibroID"></select>
+                <span asp-validation-for="LibroID" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="CodigoEjemplar" class="form-label">Código del ejemplar</label>
+                <input asp-for="CodigoEjemplar" class="form-control" />
+                <span asp-validation-for="CodigoEjemplar" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="FechaAdquisicion" class="form-label">Fecha de adquisición</label>
+                <input asp-for="FechaAdquisicion" class="form-control" />
+                <span asp-validation-for="FechaAdquisicion" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <button type="submit" class="btn btn-primary">Guardar</button>
+                <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,48 @@
+﻿@model BibliotecaWeb.ViewModels.PrestamoCreateVm
+@{
+	ViewBag.Title = "Nuevo préstamo";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<h2>Nuevo préstamo</h2>
+<hr />
+<form asp-action="Create" method="post" class="row g-3">
+	@Html.AntiForgeryToken()
+	<div class="col-12">
+		<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+	</div>
+	<div class="col-md-6">
+		<label asp-for="UsuarioID" class="form-label">Usuario</label>
+		<select asp-for="UsuarioID" class="form-select">
+			<option value="">-- Selecciona un usuario --</option>
+			@foreach (var u in Model.Usuarios)
+			{
+				<option value="@u.Value">@u.Text</option>
+			}
+		</select>
+		<span asp-validation-for="UsuarioID" class="text-danger"></span>
+	</div>
+	<div class="col-md-6">
+		<label asp-for="EjemplarID" class="form-label">Ejemplar</label>
+		<select asp-for="EjemplarID" class="form-select">
+			<option value="">-- Selecciona un ejemplar disponible --</option>
+			@foreach (var e in Model.Ejemplares)
+			{
+				<option value="@e.Value">@e.Text</option>
+			}
+		</select>
+		<span asp-validation-for="EjemplarID" class="text-danger"></span>
+	</div>
+	<div class="col-md-6">
+		<label asp-for="FechaDevolucionEstimada" class="form-label">
+			Fecha de
+			devolución estimada
+		</label>
+		<input asp-for="FechaDevolucionEstimada" type="date" class="formcontrol"
+			   value="@Model.FechaDevolucionEstimada.ToString("yyyy-MM-dd")" />
+		<span asp-validation-for="FechaDevolucionEstimada" class="textdanger"></span>
+	</div>
+	<div class="col-12 d-flex gap-2">
+		<button type="submit" class="btn btn-primary">Guardar</button>
+		<a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+	</div>
+</form>

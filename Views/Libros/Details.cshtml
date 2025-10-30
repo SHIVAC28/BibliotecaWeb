@@ -1,0 +1,51 @@
+@model BibliotecaWeb.Models.Libro
+
+@{
+    ViewData["Title"] = "Detalles del libro";
+}
+
+<h1>Detalles del libro</h1>
+
+<h4>Libro</h4>
+<hr />
+<dl class="row">
+    <dt class="col-sm-3">
+        @Html.DisplayNameFor(model => model.Titulo)
+    </dt>
+    <dd class="col-sm-9">
+        @Html.DisplayFor(model => model.Titulo)
+    </dd>
+
+    <dt class="col-sm-3">
+        @Html.DisplayNameFor(model => model.ISBN)
+    </dt>
+    <dd class="col-sm-9">
+        @Html.DisplayFor(model => model.ISBN)
+    </dd>
+
+    <dt class="col-sm-3">
+        @Html.DisplayNameFor(model => model.FechaPublicacion)
+    </dt>
+    <dd class="col-sm-9">
+        @Html.DisplayFor(model => model.FechaPublicacion)
+    </dd>
+
+    <dt class="col-sm-3">
+        @Html.DisplayNameFor(model => model.Autor)
+    </dt>
+    <dd class="col-sm-9">
+        @Html.DisplayFor(model => model.Autor.Apellido)
+    </dd>
+
+    <dt class="col-sm-3">
+        @Html.DisplayNameFor(model => model.Categoria)
+    </dt>
+    <dd class="col-sm-9">
+        @Html.DisplayFor(model => model.Categoria.Nombre)
+    </dd>
+</dl>
+
+<div class="mt-3">
+    <a asp-action="Edit" asp-route-id="@Model?.LibroID" class="btn btn-warning">Editar</a>
+    <a asp-action="Index" class="btn btn-secondary">Volver al listado</a>
+</div>

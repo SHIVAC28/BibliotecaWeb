@@ -1,0 +1,47 @@
+@model BibliotecaWeb.Models.Devolucion
+
+@{
+    ViewData["Title"] = "Editar devolución";
+}
+
+<h1>Editar devolución</h1>
+
+<h4>Devolución</h4>
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="DevolucionID" />
+
+            <div class="mb-3">
+                <label asp-for="PrestamoID" class="form-label">Préstamo</label>
+                <select asp-for="PrestamoID" class="form-select" asp-items="ViewBag.PrestamoID"></select>
+                <span asp-validation-for="PrestamoID" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="FechaDevolucion" class="form-label">Fecha de devolución</label>
+                <input asp-for="FechaDevolucion" class="form-control" />
+                <span asp-validation-for="FechaDevolucion" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Observaciones" class="form-label">Observaciones</label>
+                <input asp-for="Observaciones" class="form-control" />
+                <span asp-validation-for="Observaciones" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <button type="submit" class="btn btn-primary">Guardar cambios</button>
+                <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

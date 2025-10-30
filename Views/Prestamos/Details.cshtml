@@ -1,0 +1,38 @@
+﻿@model BibliotecaWeb.Models.Prestamo
+
+@{
+    ViewBag.Title = "Detalles del préstamo";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Detalles del préstamo</h2>
+<hr />
+
+<dl class="row">
+    <dt class="col-sm-3">Usuario</dt>
+    <dd class="col-sm-9">
+        @(Model.Usuario != null ? $"{Model.Usuario.Nombre} {Model.Usuario.Apellido}" : $"ID {Model.UsuarioID}")
+    </dd>
+
+    <dt class="col-sm-3">Libro / Ejemplar</dt>
+    <dd class="col-sm-9">
+        @(Model.Ejemplar?.Libro?.Titulo ?? "Libro")
+        <small class="text-muted">[@(Model.Ejemplar?.CodigoEjemplar ?? "-")]</small>
+    </dd>
+
+    <dt class="col-sm-3">Fecha préstamo</dt>
+    <dd class="col-sm-9">@Model.FechaPrestamo.ToString("yyyy-MM-dd HH:mm")</dd>
+
+    <dt class="col-sm-3">Devolución estimada</dt>
+    <dd class="col-sm-9">@Model.FechaDevolucionEstimada.ToString("yyyy-MM-dd")</dd>
+
+    <dt class="col-sm-3">Devuelto</dt>
+    <dd class="col-sm-9">@Model.FechaDevolucionReal?.ToString("yyyy-MM-dd") ?? "-"</dd>
+
+    <dt class="col-sm-3">Estado del ejemplar</dt>
+    <dd class="col-sm-9">@Model.Ejemplar?.Estado ?? "-"</dd>
+</dl>
+
+<div class="mt-3">
+    <a asp-action="Index" class="btn btn-outline-secondary">Volver al listado</a>
+</div>

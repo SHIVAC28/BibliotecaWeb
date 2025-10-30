@@ -1,0 +1,79 @@
+@model BibliotecaWeb.Models.Libro
+
+@{
+    ViewData["Title"] = "Registrar libro";
+}
+
+<h1>Registrar nuevo libro</h1>
+
+<h4>Formulario de registro</h4>
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create" method="post">
+            @* Muestra errores de validación del modelo *@
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            @* Campo: Título del libro *@
+            <div class="mb-3">
+                <label asp-for="Titulo" class="form-label">Título</label>
+                <input asp-for="Titulo" class="form-control" />
+                <span asp-validation-for="Titulo" class="text-danger"></span>
+            </div>
+
+            @* Select: Autor del libro *@
+            <div class="mb-3">
+                <label asp-for="AutorID" class="form-label">Autor</label>
+                <select asp-for="AutorID" class="form-select" asp-items="ViewBag.AutorID"></select>
+                <span asp-validation-for="AutorID" class="text-danger"></span>
+            </div>
+
+            @* Select: Categoría del libro con opción inicial inválida *@
+            <div class="mb-3">
+                <label asp-for="CategoriaID" class="form-label">Categoría</label>
+                <select asp-for="CategoriaID" class="form-select">
+                    <option value="0">Seleccione una categoría...</option>
+                    @foreach (var categoria in (IEnumerable<SelectListItem>)ViewBag.CategoriaID)
+                    {
+                        <option value="@categoria.Value">@categoria.Text</option>
+                    }
+                </select>
+                <span asp-validation-for="CategoriaID" class="text-danger"></span>
+            </div>
+
+            @* Campo: ISBN del libro *@
+            <div class="mb-3">
+                <label asp-for="ISBN" class="form-label">ISBN</label>
+                <input asp-for="ISBN" class="form-control" />
+                <span asp-validation-for="ISBN" class="text-danger"></span>
+            </div>
+
+            @* Campo: Fecha de publicación *@
+            <div class="mb-3">
+                <label asp-for="FechaPublicacion" class="form-label">Fecha de publicación</label>
+                <input asp-for="FechaPublicacion" class="form-control" type="date" />
+                <span asp-validation-for="FechaPublicacion" class="text-danger"></span>
+            </div>
+
+            @* Botones de acción *@
+            <div class="mb-3">
+                <button type="submit" class="btn btn-primary">Guardar</button>
+                <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+            </div>
+        </form>
+
+        @* Alerta si el modelo no es válido *@
+        @if (!ViewData.ModelState.IsValid)
+        {
+            <div class="alert alert-danger">
+                El formulario contiene errores. Por favor verifica los campos.
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

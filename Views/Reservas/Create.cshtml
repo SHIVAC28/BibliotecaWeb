@@ -1,0 +1,52 @@
+@model BibliotecaWeb.Models.Reserva
+
+@{
+    ViewData["Title"] = "Registrar reserva";
+}
+
+<h1>Registrar nueva reserva</h1>
+
+<h4>Reserva</h4>
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create">
+            <div asp-validation-summary="All" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="UsuarioID" class="form-label">Usuario</label>
+                <select asp-for="UsuarioID" class="form-select" asp-items="ViewBag.UsuarioID"></select>
+                <span asp-validation-for="UsuarioID" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="EjemplarID" class="form-label">Ejemplar</label>
+                <select asp-for="EjemplarID" class="form-select" asp-items="ViewBag.EjemplarID"></select>
+                <span asp-validation-for="EjemplarID" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="FechaReserva" class="form-label">Fecha de reserva</label>
+                <input asp-for="FechaReserva" class="form-control" />
+                <span asp-validation-for="FechaReserva" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="FechaLimite" class="form-label">Fecha límite</label>
+                <input asp-for="FechaLimite" class="form-control" />
+                <span asp-validation-for="FechaLimite" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <button type="submit" class="btn btn-primary">Guardar</button>
+                <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,35 @@
+@model BibliotecaWeb.Models.Autor
+
+@{
+    ViewData["Title"] = "Eliminar autor";
+}
+
+<h1>Eliminar autor</h1>
+
+<h3>¿Estás seguro de que deseas eliminar este registro?</h3>
+
+<h4>Información del autor</h4>
+<hr />
+@* Lista de datos con diseño Bootstrap *@
+<dl class="row">
+    <dt class="col-sm-3">
+        @Html.DisplayNameFor(model => model.Nombre)
+    </dt>
+    <dd class="col-sm-9">
+        @Html.DisplayFor(model => model.Nombre)
+    </dd>
+
+    <dt class="col-sm-3">
+        @Html.DisplayNameFor(model => model.Apellido)
+    </dt>
+    <dd class="col-sm-9">
+        @Html.DisplayFor(model => model.Apellido)
+    </dd>
+</dl>
+
+@* Formulario de confirmación *@
+<form asp-action="Delete">
+    <input type="hidden" asp-for="AutorID" />
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>

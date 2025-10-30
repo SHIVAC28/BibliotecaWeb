@@ -1,0 +1,47 @@
+@model BibliotecaWeb.Models.Ejemplar
+
+@{
+    ViewData["Title"] = "Eliminar ejemplar";
+}
+
+<h1>Eliminar ejemplar</h1>
+
+<h3>¿Estás seguro de que deseas eliminar este registro?</h3>
+
+<h4>Ejemplar</h4>
+<hr />
+<dl class="row">
+    <dt class="col-sm-3">
+        @Html.DisplayNameFor(model => model.CodigoEjemplar)
+    </dt>
+    <dd class="col-sm-9">
+        @Html.DisplayFor(model => model.CodigoEjemplar)
+    </dd>
+
+    <dt class="col-sm-3">
+        @Html.DisplayNameFor(model => model.Estado)
+    </dt>
+    <dd class="col-sm-9">
+        @Html.DisplayFor(model => model.Estado)
+    </dd>
+
+    <dt class="col-sm-3">
+        @Html.DisplayNameFor(model => model.FechaAdquisicion)
+    </dt>
+    <dd class="col-sm-9">
+        @Html.DisplayFor(model => model.FechaAdquisicion)
+    </dd>
+
+    <dt class="col-sm-3">
+        @Html.DisplayNameFor(model => model.Libro)
+    </dt>
+    <dd class="col-sm-9">
+        @Html.DisplayFor(model => model.Libro.Titulo)
+    </dd>
+</dl>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="EjemplarID" />
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>

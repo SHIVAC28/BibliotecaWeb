@@ -1,0 +1,68 @@
+@model BibliotecaWeb.Models.Libro
+
+@{
+    ViewData["Title"] = "Editar libro";
+}
+
+<h1>Editar libro</h1>
+
+<h4>Formulario de edición</h4>
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Edit">
+            @* Muestra errores de validación del modelo *@
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            @* Campo oculto: ID del libro (no editable) *@
+            <input type="hidden" asp-for="LibroID" />
+
+            @* Campo: Título del libro *@
+            <div class="mb-3">
+                <label asp-for="Titulo" class="form-label">Título</label>
+                <input asp-for="Titulo" class="form-control" />
+                <span asp-validation-for="Titulo" class="text-danger"></span>
+            </div>
+
+            @* Select dependiente: Autor del libro *@
+            <div class="mb-3">
+                <label asp-for="AutorID" class="form-label">Autor</label>
+                <select asp-for="AutorID" class="form-select" asp-items="ViewBag.AutorID"></select>
+                <span asp-validation-for="AutorID" class="text-danger"></span>
+            </div>
+
+            @* Select dependiente: Categoría del libro *@
+            <div class="mb-3">
+                <label asp-for="CategoriaID" class="form-label">Categoría</label>
+                <select asp-for="CategoriaID" class="form-select" asp-items="ViewBag.CategoriaID"></select>
+                <span asp-validation-for="CategoriaID" class="text-danger"></span>
+            </div>
+
+            @* Campo: ISBN del libro *@
+            <div class="mb-3">
+                <label asp-for="ISBN" class="form-label">ISBN</label>
+                <input asp-for="ISBN" class="form-control" />
+                <span asp-validation-for="ISBN" class="text-danger"></span>
+            </div>
+
+            @* Campo: Fecha de publicación *@
+            <div class="mb-3">
+                <label asp-for="FechaPublicacion" class="form-label">Fecha de publicación</label>
+                <input asp-for="FechaPublicacion" class="form-control" />
+                <span asp-validation-for="FechaPublicacion" class="text-danger"></span>
+            </div>
+
+            @* Botones de acción *@
+            <div class="mb-3">
+                <button type="submit" class="btn btn-primary">Guardar cambios</button>
+                <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
